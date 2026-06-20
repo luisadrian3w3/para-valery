@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Para Valery ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#000;
+  font-family:Arial, Helvetica, sans-serif;
+}
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:1;
+}
+
+/* ================= LOGIN ================= */
+#login{
+  position:fixed;
+  inset:0;
+  z-index:40;
+  background:
+    radial-gradient(circle at center, rgba(255,20,147,.12), transparent 35%),
+    linear-gradient(180deg,#000,#05050a 60%, #0b0910);
+  overflow:hidden;
+  transition:opacity .8s ease;
+}
+#login.hidden{
+  opacity:0;
+  pointer-events:none;
+}
+
+#loginScene{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+}
+
+.fog{
+  position:absolute;
+  width:60vw;
+  height:20vw;
+  min-width:280px;
+  min-height:120px;
+  background:radial-gradient(circle, rgba(255,255,255,.07), transparent 65%);
+  filter:blur(16px);
+  animation:fogMove 12s linear infinite;
+}
+.fog.f1{ left:-10vw; top:10vh; animation-duration:14s; }
+.fog.f2{ right:-10vw; top:28vh; animation-duration:17s; }
+.fog.f3{ left:10vw; bottom:16vh; animation-duration:20s; }
+
+@keyframes fogMove{
+  0%{ transform:translateX(0) }
+  50%{ transform:translateX(8vw) }
+  100%{ transform:translateX(0) }
+}
+
+/* OSITO */
+#bearWrap{
+  position:absolute;
+  left:-260px;
+  bottom:14vh;
+  width:250px;
+  height:220px;
+  z-index:8;
+  opacity:0;
+}
+#bearWrap.walk{
+  animation:bearWalk 4.2s ease forwards;
+}
+@keyframes bearWalk{
+  0%{
+    opacity:0;
+    transform:translateX(-260px);
+  }
+  8%{
+    opacity:1;
+  }
+  100%{
+    opacity:1;
+    transform:translateX(calc(50vw - 120px));
+  }
+}
+
+#bear{
+  position:absolute;
+  width:220px;
+  height:200px;
+  left:0;
+  bottom:0;
+  animation:bearBounce .55s infinite alternate ease-in-out;
+}
+@keyframes bearBounce{
+  from{ transform:translateY(0px); }
+  to{ transform:translateY(-6px); }
+}
+
+.ear{
+  position:absolute;
+  width:52px;
+  height:52px;
+  background:#8b5a3c;
+  border-radius:50%;
+  top:8px;
+}
+.ear::after{
+  content:"";
+  position:absolute;
+  width:24px;
+  height:24px;
+  background:#d9a98a;
+  border-radius:50%;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+}
+.ear.left{ left:40px; }
+.ear.right{ right:40px; }
+
+.head{
+  position:absolute;
+  width:130px;
+  height:118px;
+  background:#8b5a3c;
+  border-radius:50%;
+  left:45px;
+  top:24px;
+  z-index:2;
+}
+.eye{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:#111;
+  border-radius:50%;
+  top:42px;
+}
+.eye.left{ left:36px; }
+.eye.right{ right:36px; }
+
+.muzzle{
+  position:absolute;
+  width:56px;
+  height:42px;
+  background:#d9a98a;
+  border-radius:50%;
+  left:50%;
+  top:54px;
+  transform:translateX(-50%);
+}
+.nose{
+  position:absolute;
+  width:14px;
+  height:10px;
+  background:#111;
+  border-radius:999px;
+  left:50%;
+  top:8px;
+  transform:translateX(-50%);
+}
+.smile{
+  position:absolute;
+  width:22px;
+  height:12px;
+  border-bottom:3px solid #111;
+  border-radius:0 0 20px 20px;
+  left:50%;
+  top:18px;
+  transform:translateX(-50%);
+}
+
+.body{
+  position:absolute;
+  width:128px;
+  height:104px;
+  background:#8b5a3c;
+  border-radius:50%;
+  left:46px;
+  top:104px;
+}
+.paw{
+  position:absolute;
+  width:42px;
+  height:24px;
+  background:#7b4d31;
+  border-radius:20px;
+  bottom:-6px;
+}
+.paw.left{ left:54px; animation:pawL .45s infinite alternate; }
+.paw.right{ right:54px; animation:pawR .45s infinite alternate; }
+
+@keyframes pawL{
+  from{ transform:rotate(8deg) translateY(0px); }
+  to{ transform:rotate(-6deg) translateY(3px); }
+}
+@keyframes pawR{
+  from{ transform:rotate(-8deg) translateY(3px); }
+  to{ transform:rotate(6deg) translateY(0px); }
+}
+
+/* CAJITA */
+#giftBox{
+  position:absolute;
+  width:130px;
+  height:90px;
+  right:-18px;
+  top:88px;
+  transform:rotate(-8deg);
+  filter:drop-shadow(0 0 20px rgba(255,100,180,.35));
+}
+.box-base{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:linear-gradient(180deg,#ffb1d0,#ff6ea9);
+  border-radius:16px;
+  box-shadow:0 0 20px rgba(255,20,147,.35);
+}
+.box-lid{
+  position:absolute;
+  width:112%;
+  height:24px;
+  left:-6%;
+  top:-10px;
+  background:linear-gradient(180deg,#ffd0e3,#ff93bc);
+  border-radius:14px;
+}
+.ribbon-v{
+  position:absolute;
+  width:18px;
+  height:100%;
+  background:#fff;
+  left:50%;
+  transform:translateX(-50%);
+}
+.ribbon-h{
+  position:absolute;
+  width:100%;
+  height:16px;
+  background:#fff;
+  top:34px;
+}
+.bow{
+  position:absolute;
+  left:50%;
+  top:-18px;
+  transform:translateX(-50%);
+  width:46px;
+  height:24px;
+}
+.bow::before,.bow::after{
+  content:"";
+  position:absolute;
+  width:24px;
+  height:24px;
+  background:#fff;
+  border-radius:50% 50% 50% 0;
+  top:0;
+}
+.bow::before{
+  left:0;
+  transform:rotate(-25deg);
+}
+.bow::after{
+  right:0;
+  transform:scaleX(-1) rotate(-25deg);
+}
+
+/* PASSWORD BOX */
+#passwordBoxWrap{
+  position:absolute;
+  left:50%;
+  top:56%;
+  transform:translate(-50%,-50%) scale(.6);
+  z-index:10;
+  opacity:0;
+  pointer-events:none;
+}
+#passwordBoxWrap.show{
+  animation:boxPop 1s ease forwards;
+  pointer-events:auto;
+}
+@keyframes boxPop{
+  0%{
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.35) translateY(30px);
+    filter:blur(6px);
+  }
+  60%{
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1.06) translateY(-8px);
+    filter:blur(0);
+  }
+  100%{
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1);
+    filter:blur(0);
+  }
+}
+#passwordBox{
+  width:min(92vw, 430px);
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-radius:28px;
+  padding:28px 22px 22px;
+  box-shadow:
+    0 0 35px rgba(255,20,147,.20),
+    inset 0 0 18px rgba(255,255,255,.04);
+  text-align:center;
+  position:relative;
+}
+#passwordBox::before{
+  content:"💌";
+  position:absolute;
+  top:-20px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:34px;
+  filter:drop-shadow(0 0 12px rgba(255,90,170,.8));
+}
+#passwordBox h2{
+  color:#fff;
+  font-weight:400;
+  margin:0 0 18px;
+  font-size:22px;
+  text-shadow:0 0 12px rgba(255,105,180,.45);
+}
+#passwordBox input{
+  width:100%;
+  padding:14px 16px;
+  border-radius:18px;
+  border:none;
+  outline:none;
+  text-align:center;
+  font-size:16px;
+  background:rgba(255,255,255,.96);
+  color:#111;
+  animation:inputGlow 1.8s ease-in-out infinite;
+}
+#passwordBox button{
+  margin-top:14px;
+  padding:12px 24px;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(135deg,#ff9ac2,#ff4f95);
+  color:#fff;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:15px;
+  box-shadow:0 0 20px rgba(255,20,147,.35),0 0 40px rgba(255,20,147,.18);
+}
+#loginHint{
+  margin-top:10px;
+  color:rgba(255,255,255,.75);
+  font-size:13px;
+}
+@keyframes inputGlow{
+  0%{ transform:translateY(0); box-shadow:0 0 0 rgba(255,80,160,0); }
+  50%{ transform:translateY(-2px); box-shadow:0 0 18px rgba(255,80,160,.45); }
+  100%{ transform:translateY(0); box-shadow:0 0 0 rgba(255,80,160,0); }
+}
+
+/* ================= MAIN ================= */
+#overlayText{
+  position:fixed;
+  left:50%;
+  top:14%;
+  transform:translateX(-50%);
+  z-index:10;
+  color:#fff;
+  font-size:clamp(24px,5vw,52px);
+  font-weight:700;
+  letter-spacing:2px;
+  text-align:center;
+  opacity:0;
+  transition:opacity .8s ease;
+  text-shadow:0 0 12px rgba(255,105,180,.7),0 0 28px rgba(255,20,147,.35);
+  pointer-events:none;
+  white-space:pre-line;
+  padding:0 12px;
+}
+#overlayText.show{ opacity:1; }
+
+#btn{
+  position:fixed;
+  bottom:28px;
+  left:50%;
+  transform:translateX(-50%);
+  display:none;
+  width:82px;
+  height:82px;
+  border:none;
+  border-radius:50%;
+  background:radial-gradient(circle,#ff6aa8,#ff2b7d);
+  color:#fff;
+  font-size:34px;
+  cursor:pointer;
+  z-index:20;
+  box-shadow:0 0 20px rgba(255,0,120,.5),0 0 40px rgba(255,0,120,.25);
+  animation:pulseBtn 1.3s infinite;
+}
+@keyframes pulseBtn{
+  0%{ transform:translateX(-50%) scale(1);}
+  50%{ transform:translateX(-50%) scale(1.08);}
+  100%{ transform:translateX(-50%) scale(1);}
+}
+
+#hint{
+  position:fixed;
+  top:16px;
+  left:50%;
+  transform:translateX(-50%);
+  color:rgba(255,255,255,.82);
+  font-size:14px;
+  z-index:20;
+  letter-spacing:.4px;
+  display:none;
+  text-shadow:0 0 10px rgba(255,80,160,.35);
+  text-align:center;
+  padding:0 10px;
+}
+
+#musicToggle{
+  position:fixed;
+  right:16px;
+  top:16px;
+  z-index:25;
+  display:none;
+  border:none;
+  border-radius:999px;
+  padding:10px 14px;
+  background:rgba(255,255,255,.10);
+  color:#fff;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  cursor:pointer;
+  box-shadow:0 0 18px rgba(255,0,120,.18);
+}
+
+/* FOTO + CARTA (solo acomodadas lado a lado) */
+#photoWrap{
+  position:fixed;
+  left:11vw;
+  top:50%;
+  transform:translateY(-50%) translateX(-40px) scale(.96);
+  opacity:0;
+  z-index:13;
+  pointer-events:none;
+  transition:all 1.2s ease;
+  display:none;
+}
+#photoWrap.show{
+  display:block;
+  opacity:1;
+  transform:translateY(-50%) translateX(0) scale(1);
+}
+#photoCard{
+  position:relative;
+  background:#fff;
+  padding:14px 14px 54px;
+  border-radius:12px;
+  box-shadow:0 0 30px rgba(255,0,120,.22),0 0 60px rgba(255,0,120,.12);
+  transform:rotate(-2deg);
+}
+#photo{
+  width:min(26vw,320px);
+  height:min(72vh,520px);
+  object-fit:cover;
+  display:block;
+  border-radius:8px;
+  background:#111;
+}
+#photoCaption{
+  position:absolute;
+  left:0; right:0; bottom:14px;
+  text-align:center;
+  color:#444;
+  font-size:20px;
+  font-family:"Comic Sans MS", cursive, sans-serif;
+}
+
+/* CARTA */
+#carta{
+  position:fixed;
+  right:6vw;
+  top:50%;
+  transform:translateY(-50%);
+  width:min(720px,50vw);
+  min-height:220px;
+  max-height:74vh;
+  overflow:auto;
+  display:none;
+  z-index:14;
+  padding:22px 24px;
+  color:#fff;
+  text-align:left;
+  font-size:18px;
+  line-height:1.7;
+  border-radius:24px;
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 0 30px rgba(255,0,120,.18), inset 0 0 30px rgba(255,255,255,.04);
+  text-shadow:0 0 12px rgba(255,105,180,.35);
+  opacity:0;
+  transition:opacity 1s ease;
+}
+#carta.show{
+  opacity:1;
+}
+#txt{
+  white-space:pre-wrap;
+  margin:0;
+}
+
+@media (max-width:768px){
+  #bearWrap{
+    width:190px;
+    height:170px;
+    bottom:18vh;
+  }
+  #bear{
+    width:170px;
+    height:160px;
+  }
+  #giftBox{
+    width:100px;
+    height:70px;
+    top:72px;
+    right:-8px;
+  }
+  #passwordBox{
+    padding:24px 18px 18px;
+    border-radius:24px;
+  }
+  #passwordBox h2{ font-size:18px; }
+
+  /* en móvil vuelve a apilarse para que no se rompa */
+  #photoWrap{
+    left:50%;
+    top:31%;
+    transform:translate(-50%,-50%) scale(.92);
+  }
+  #photoWrap.show{
+    transform:translate(-50%,-50%) scale(1);
+  }
+  #photo{
+    width:min(58vw,260px);
+    height:min(38vh,360px);
+  }
+  #photoCaption{ font-size:16px; }
+
+  #carta{
+    left:50%;
+    right:auto;
+    top:74%;
+    transform:translate(-50%,-50%);
+    width:min(94vw,94vw);
+    font-size:15px;
+    padding:18px;
+    max-height:34vh;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div id="loginScene">
+    <div class="fog f1"></div>
+    <div class="fog f2"></div>
+    <div class="fog f3"></div>
+
+    <div id="bearWrap">
+      <div id="bear">
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+
+        <div class="head">
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="muzzle">
+            <div class="nose"></div>
+            <div class="smile"></div>
+          </div>
+        </div>
+
+        <div class="body"></div>
+        <div class="paw left"></div>
+        <div class="paw right"></div>
+
+        <div id="giftBox">
+          <div class="box-base">
+            <div class="ribbon-v"></div>
+            <div class="ribbon-h"></div>
+          </div>
+          <div class="box-lid"></div>
+          <div class="bow"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="passwordBoxWrap">
+      <div id="passwordBox">
+        <h2>Ingresa la contraseña 💌</h2>
+        <input type="password" id="pass" placeholder="DDMMAA" inputmode="numeric" autocomplete="off">
+        <button id="enterBtn">Entrar</button>
+        <div id="loginHint">El osito te trajo la cajita para que pongas la clave ❤️</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="overlayText"></div>
+<div id="hint">Presiona el corazón 💖</div>
+<button id="btn" type="button">💖</button>
+<button id="musicToggle" type="button">🎵 Música</button>
+
+<div id="photoWrap">
+  <div id="photoCard">
+    <img id="photo" src="foto.jpeg" alt="Nuestra foto">
+    <div id="photoCaption">Mi amor ❤️</div>
+  </div>
+</div>
+
+<div id="carta"><p id="txt"></p></div>
+
+<canvas id="c"></canvas>
+
+<audio id="bgMusic" loop preload="auto" src="musica.mp3"></audio>
+
+<script>
+/* ================= CONFIG ================= */
+const PASSWORD = "171225";
+const PHOTO_SRC = "foto.jpeg";
+const MUSIC_SRC = "musica.mp3";
+
+const LETTER = `Para mi loka tóxica, mi amor ❤️
+
+Amor,
+
+No sabes lo triste que me pone saber que te vas a Venezuela. De verdad no quiero que te vayas, pero entiendo que fue una decisión de tu familia y solo me queda apoyarte, aunque por dentro me duela muchísimo. Quiero que sepas que te voy a extrañar demasiado, más de lo que imaginas.
+
+Te amo muchísimo, mi loka tóxica hermosa. A pesar de todo lo malo, de nuestras peleas, de los momentos difíciles y de las diferencias que a veces tenemos, siempre seguimos juntos, y eso para mí vale demasiado. Tú sabes que cuando peleamos, siempre soy yo el que va a buscar la manera de arreglar las cosas, de solucionar, de hablar contigo, porque no quiero perderte ni dejar que lo nuestro termine. Y ahora, con la distancia, me da más miedo todavía perderte, porque te amo de verdad y no quiero que nada ni nadie nos separe.
+
+Me gustan demasiadas cosas de ti, amor. Me gustan tus detalles, tu forma de ser, tu manera de hacerme sentir, tus locuras, tu cariño, hasta tus enojos, porque todo eso te hace ser tú, y yo amo cada parte de ti. Eres una persona demasiado importante para mí y no sabes cuánto agradezco haberte conocido.
+
+Solo espero que esto no sea un adiós, sino un “nos vemos pronto”, porque de verdad deseo verte otra vez, abrazarte, besarte y volver a tenerte cerca. Te voy a extrañar muchísimo y voy a sentir un vacío enorme cuando te vayas, pero también quiero que te lleves contigo la seguridad de que aquí en Perú hay alguien que te ama con todo su corazón y que siempre va a querer lo mejor para ti.
+
+Quiero que nunca dudes de lo que siento por ti, porque te he amado siempre y te sigo amando con la misma fuerza, o incluso más. Gracias por todo lo que hemos vivido, por los momentos buenos y por los malos también, porque a pesar de todo seguimos aquí, amándonos.
+
+Te amo muchísimo, mi amor. Y aunque me duela tu partida, voy a esperar con todas mis ganas el día en que podamos volver a vernos.
+
+Con todo mi amor ❤️`;
+
+/* ================= ELEMENTOS ================= */
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+
+const loginScreen = document.getElementById("login");
+const passInput = document.getElementById("pass");
+const passwordBoxWrap = document.getElementById("passwordBoxWrap");
+const bearWrap = document.getElementById("bearWrap");
+const enterBtn = document.getElementById("enterBtn");
+
+const overlayText = document.getElementById("overlayText");
+const btn = document.getElementById("btn");
+const hint = document.getElementById("hint");
+const carta = document.getElementById("carta");
+const txt = document.getElementById("txt");
+const photoWrap = document.getElementById("photoWrap");
+const photo = document.getElementById("photo");
+const bgMusic = document.getElementById("bgMusic");
+const musicToggleBtn = document.getElementById("musicToggle");
+
+/* cargar archivos */
+photo.src = PHOTO_SRC;
+bgMusic.src = MUSIC_SRC;
+bgMusic.load();
+
+/* avisos por si no encuentra archivos */
+photo.onerror = () => {
+  console.warn("No se pudo cargar foto.jpeg");
+};
+bgMusic.onerror = () => {
+  console.warn("No se pudo cargar musica.mp3");
+};
+
+/* ================= CANVAS ================= */
+let W = canvas.width = innerWidth;
+let H = canvas.height = innerHeight;
+let CX = W/2;
+let CY = H/2 - 40;
+
+window.addEventListener("resize", () => {
+  W = canvas.width = innerWidth;
+  H = canvas.height = innerHeight;
+  CX = W/2;
+  CY = H/2 - 40;
+  createStars(240);
+  if(state === "heart") initHeartParticles();
+});
+
+/* ================= ESTADO ================= */
+let state = "login";
+let stars = [];
+let particles = [];
+let sparkles = [];
+let animationStarted = false;
+
+const PARTICLE_COUNT = innerWidth < 768 ? 5500 : 8000;
+const DEPTH = 320;
+const FOCAL = 820;
+let heartScale = Math.min(W,H) * 0.0218;
+let currentParticleColor = "255,50,130";
+
+/* ================= LOGIN INTRO ================= */
+function startLoginIntro(){
+  bearWrap.classList.add("walk");
+
+  setTimeout(()=>{
+    passwordBoxWrap.classList.add("show");
+    setTimeout(()=>passInput.focus(), 200);
+  }, 4200);
+}
+setTimeout(startLoginIntro, 300);
+
+/* ================= FONDO ================= */
+function createStars(n=240){
+  stars = [];
+  for(let i=0;i<n;i++){
+    stars.push({
+      x:Math.random()*W,
+      y:Math.random()*H,
+      s:Math.random()*1.6 + 0.2,
+      a:Math.random()*0.7 + 0.15
+    });
+  }
+}
+createStars();
+
+function rand(min,max){ return Math.random()*(max-min)+min; }
+
+function project3D(x,y,z){
+  const scale = FOCAL / (FOCAL + z);
+  return { x:x*scale + CX, y:y*scale + CY, scale };
+}
+
+/* ================= TEXTOS ================= */
+function showOverlay(text, ms=2200){
+  overlayText.textContent = text;
+  overlayText.classList.add("show");
+  return new Promise(resolve=>{
+    setTimeout(()=>{
+      overlayText.classList.remove("show");
+      setTimeout(resolve, 700);
+    }, ms);
+  });
+}
+
+/* ================= CORAZÓN 3D ================= */
+function heartFormula(t){
+  return {
+    x: 16 * Math.pow(Math.sin(t),3),
+    y: -(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))
+  };
+}
+
+function randomHeartFilledPoint(){
+  const t = Math.random() * Math.PI * 2;
+  const edge = heartFormula(t);
+  const fill = Math.pow(Math.random(), 0.38);
+  let x = edge.x * fill;
+  let y = edge.y * fill;
+  let z = rand(-DEPTH/2, DEPTH/2);
+  z += Math.sin(t*2) * 20 * (1 - fill*0.35);
+  return {x,y,z};
+}
+
+function initHeartParticles(){
+  particles = [];
+  heartScale = Math.min(W,H) * 0.0218;
+
+  for(let i=0;i<PARTICLE_COUNT;i++){
+    const hp = randomHeartFilledPoint();
+    particles.push({
+      x: rand(-W*0.22, W*0.22),
+      y: rand(-H*0.22, H*0.22),
+      z: rand(-120,120),
+      vx:0, vy:0, vz:0,
+      hx:hp.x, hy:hp.y, hz:hp.z,
+      tx:hp.x, ty:hp.y, tz:hp.z,
+      size: Math.random()*0.18 + 0.04,
+      alpha: Math.random()*0.45 + 0.55
+    });
+  }
+}
+
+function updateHeart(){
+  const time = Date.now() * 0.0036;
+  const beat1 = Math.max(0, Math.sin(time)) * 0.09;
+  const beat2 = Math.max(0, Math.sin(time - 0.9)) * 0.045;
+  const pulse = 1 + beat1 + beat2;
+
+  for(const p of particles){
+    p.tx = p.hx * heartScale * pulse;
+    p.ty = p.hy * heartScale * pulse;
+    p.tz = p.hz * (1 + Math.sin(time*0.45)*0.02);
+
+    p.vx += (p.tx - p.x) * 0.013;
+    p.vy += (p.ty - p.y) * 0.013;
+    p.vz += (p.tz - p.z) * 0.013;
+
+    p.vx *= 0.915;
+    p.vy *= 0.915;
+    p.vz *= 0.915;
+
+    p.x += p.vx;
+    p.y += p.vy;
+    p.z += p.vz;
+  }
+}
+
+/* ================= EXPLOSIÓN ================= */
+function explodeHeart(){
+  state = "exploding";
+  for(const p of particles){
+    const ang = Math.random() * Math.PI * 2;
+    const spread = rand(10,26);
+    p.vx = Math.cos(ang) * spread + rand(-5,5);
+    p.vy = Math.sin(ang) * spread + rand(-5,5);
+    p.vz = rand(-15,15);
+
+    p.tx = p.x + p.vx * 25;
+    p.ty = p.y + p.vy * 25;
+    p.tz = p.z + p.vz * 20;
+  }
+
+  for(let i=0;i<280;i++){
+    sparkles.push({
+      x:CX, y:CY,
+      vx:rand(-10,10),
+      vy:rand(-10,10),
+      life:rand(24,60),
+      size:rand(0.8,2.5)
+    });
+  }
+
+  setTimeout(()=> formText3D("TE AMO VALERY"), 1200);
+}
+
+function updateExplosion(){
+  for(const p of particles){
+    p.x += p.vx;
+    p.y += p.vy;
+    p.z += p.vz;
+    p.vx *= 0.986;
+    p.vy *= 0.986;
+    p.vz *= 0.986;
+  }
+}
+
+/* ================= TEXTO DE PARTÍCULAS ================= */
+function getTextPoints(text){
+  const mem = document.createElement("canvas");
+  const mctx = mem.getContext("2d");
+  mem.width = W;
+  mem.height = H;
+
+  let fontSize = Math.min(W * 0.11, 110);
+  if(W < 768) fontSize = Math.min(W * 0.12, 62);
+
+  mctx.clearRect(0,0,W,H);
+  mctx.fillStyle = "#fff";
+  mctx.textAlign = "center";
+  mctx.textBaseline = "middle";
+  mctx.font = `bold ${fontSize}px Arial`;
+
+  if(W < 768){
+    if(text === "SIEMPRE TÚ Y YO"){
+      mctx.fillText("SIEMPRE", W/2, H/2 - 40);
+      mctx.fillText("TÚ Y YO", W/2, H/2 + 30);
+    }else{
+      mctx.fillText("TE AMO", W/2, H/2 - 25);
+      mctx.fillText("VALERY", W/2, H/2 + 40);
+    }
+  }else{
+    mctx.fillText(text, W/2, H/2);
+  }
+
+  const data = mctx.getImageData(0,0,W,H).data;
+  const pts = [];
+  const step = W < 768 ? 4 : 5;
+
+  for(let y=0;y<H;y+=step){
+    for(let x=0;x<W;x+=step){
+      const i = (y*W + x)*4;
+      if(data[i+3] > 100){
+        pts.push({ x:x-CX, y:y-CY, z:rand(-18,18) });
+      }
+    }
+  }
+
+  for(let i=pts.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [pts[i],pts[j]] = [pts[j],pts[i]];
+  }
+
+  return pts;
+}
+
+function formText3D(text){
+  state = "text";
+  currentParticleColor = "255,105,180";
+  const points = getTextPoints(text);
+
+  for(let i=0;i<particles.length;i++){
+    const p = particles[i];
+    const pt = points[i % points.length];
+    p.tx = pt.x;
+    p.ty = pt.y;
+    p.tz = pt.z;
+    p.vx *= 0.2;
+    p.vy *= 0.2;
+    p.vz *= 0.2;
+  }
+
+  setTimeout(()=> showPhoto(), 5000);
+}
+
+function updateTextFormation(){
+  for(const p of particles){
+    p.vx += (p.tx - p.x) * 0.017;
+    p.vy += (p.ty - p.y) * 0.017;
+    p.vz += (p.tz - p.z) * 0.017;
+
+    p.vx *= 0.9;
+    p.vy *= 0.9;
+    p.vz *= 0.9;
+
+    p.x += p.vx;
+    p.y += p.vy;
+    p.z += p.vz;
+  }
+}
+
+/* ================= FOTO + CARTA ================= */
+function showPhoto(){
+  state = "photo";
+  photoWrap.style.display = "block";
+  requestAnimationFrame(()=> photoWrap.classList.add("show"));
+
+  particles.forEach((p,i)=>{
+    const side = i % 2 === 0 ? -1 : 1;
+    p.tx = side * rand(W * 0.28, W * 0.50);
+    p.ty = rand(-H * 0.30, H * 0.30);
+    p.tz = rand(-80,80);
+  });
+
+  setTimeout(()=> showLetter(), 1400);
+}
+
+function showLetter(){
+  state = "letter";
+  carta.style.display = "block";
+  requestAnimationFrame(()=> carta.classList.add("show"));
+  typeWriter(LETTER, txt, 30);
+}
+
+function typeWriter(text, el, speed=30){
+  let i = 0;
+  el.innerHTML = "";
+
+  function write(){
+    if(i < text.length){
+      const ch = text[i];
+      if(ch === "\n"){
+        el.innerHTML += "<br>";
+      }else{
+        el.innerHTML += ch;
+      }
+      carta.scrollTop = carta.scrollHeight;
+      i++;
+      setTimeout(write, speed);
+    }
+  }
+  write();
+}
+
+/* ================= MÚSICA ================= */
+function startMusic(){
+  bgMusic.volume = 0.55;
+  const playPromise = bgMusic.play();
+
+  if(playPromise !== undefined){
+    playPromise.then(()=>{
+      musicToggleBtn.style.display = "block";
+      musicToggleBtn.textContent = "⏸ Música";
+    }).catch(()=>{
+      musicToggleBtn.style.display = "block";
+      musicToggleBtn.textContent = "▶ Música";
+    });
+  }else{
+    musicToggleBtn.style.display = "block";
+    musicToggleBtn.textContent = "⏸ Música";
+  }
+}
+
+function toggleMusic(){
+  if(bgMusic.paused){
+    bgMusic.play();
+    musicToggleBtn.textContent = "⏸ Música";
+  }else{
+    bgMusic.pause();
+    musicToggleBtn.textContent = "▶ Música";
+  }
+}
+
+/* ================= DIBUJO ================= */
+function drawBackground(){
+  ctx.fillStyle = "rgba(0,0,0,0.16)";
+  ctx.fillRect(0,0,W,H);
+
+  const g = ctx.createRadialGradient(CX,CY,0,CX,CY,Math.max(W,H)*0.46);
+  g.addColorStop(0,"rgba(255,0,120,0.12)");
+  g.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0,0,W,H);
+
+  for(const s of stars){
+    ctx.fillStyle = `rgba(255,255,255,${s.a})`;
+    ctx.fillRect(s.x,s.y,s.s,s.s);
+  }
+}
+
+function drawParticles(){
+  for(const p of particles){
+    const pr = project3D(p.x,p.y,p.z);
+    const size = Math.max(0.12, p.size * pr.scale * 0.8);
+    const alpha = Math.min(1, p.alpha * (0.6 + pr.scale * 0.65));
+
+    ctx.beginPath();
+    ctx.fillStyle = `rgba(255, 90, 170, ${alpha * 0.08})`;
+    ctx.arc(pr.x, pr.y, size * 2.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.fillStyle = `rgba(${currentParticleColor}, ${alpha})`;
+    ctx.arc(pr.x, pr.y, size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawSparkles(){
+  for(let i=sparkles.length-1;i>=0;i--){
+    const s = sparkles[i];
+    s.x += s.vx;
+    s.y += s.vy;
+    s.vx *= 0.98;
+    s.vy *= 0.98;
+    s.life--;
+
+    ctx.beginPath();
+    ctx.fillStyle = `rgba(255,80,160,${Math.max(0, s.life/60)})`;
+    ctx.arc(s.x, s.y, s.size, 0, Math.PI*2);
+    ctx.fill();
+
+    if(s.life <= 0) sparkles.splice(i,1);
+  }
+}
+
+function animate(){
+  drawBackground();
+
+  if(state === "heart") updateHeart();
+  if(state === "exploding") updateExplosion();
+  if(state === "text" || state === "photo" || state === "letter") updateTextFormation();
+
+  drawParticles();
+  drawSparkles();
+
+  requestAnimationFrame(animate);
+}
+
+/* ================= FLUJO ================= */
+async function startSequence(){
+  state = "introText";
+  await showOverlay("SIEMPRE TÚ Y YO", 2400);
+
+  state = "heart";
+  initHeartParticles();
+
+  setTimeout(()=>{
+    btn.style.display = "block";
+    hint.style.display = "block";
+  }, 900);
+}
+
+function loginAction(){
+  const pass = passInput.value.trim();
+
+  if(pass === PASSWORD){
+    loginScreen.classList.add("hidden");
+
+    setTimeout(()=>{
+      loginScreen.style.display = "none";
+    }, 850);
+
+    if(!animationStarted){
+      animationStarted = true;
+      animate();
+    }
+
+    startMusic();
+    startSequence();
+
+  }else{
+    passwordBoxWrap.animate([
+      { transform:"translate(-50%,-50%) translateX(0)" },
+      { transform:"translate(-50%,-50%) translateX(-8px)" },
+      { transform:"translate(-50%,-50%) translateX(8px)" },
+      { transform:"translate(-50%,-50%) translateX(-5px)" },
+      { transform:"translate(-50%,-50%) translateX(5px)" },
+      { transform:"translate(-50%,-50%) translateX(0)" }
+    ], { duration:450 });
+
+    alert("Clave incorrecta 🥺");
+  }
+}
+
+function boom(){
+  btn.style.display = "none";
+  hint.style.display = "none";
+
+  if(navigator.vibrate){
+    navigator.vibrate([120,80,120,80,180]);
+  }
+
+  explodeHeart();
+}
+
+/* ================= EVENTOS ================= */
+enterBtn.addEventListener("click", loginAction);
+btn.addEventListener("click", boom);
+musicToggleBtn.addEventListener("click", toggleMusic);
+
+passInput.addEventListener("keydown", (e)=>{
+  if(e.key === "Enter") loginAction();
+});
+</script>
+</body>
+</html>
